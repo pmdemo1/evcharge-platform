@@ -1,0 +1,22 @@
+{
+  "page": "organization-template-user",
+  "title": "organization-template-user",
+  "updatedAt": "2026-05-06",
+  "annotations": [
+    {
+      "id": "ann-1778082379349",
+      "type": "position",
+      "selector": "",
+      "position": {
+        "x": 461,
+        "y": 149
+      },
+      "title": "123",
+      "content": "<p>1231313</p>",
+      "category": "custom",
+      "source": "",
+      "color": "#118be8",
+      "createdAt": "2026-05-06"
+    }
+  ]
+}
