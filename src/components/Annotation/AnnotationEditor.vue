@@ -494,47 +494,47 @@
   .annotation-editor-mask {
     position: fixed;
     inset: 0;
-    background: rgba(0, 0, 0, 0.3);
     z-index: 9998;
     display: flex;
     align-items: center;
     justify-content: center;
+    background: rgb(0 0 0 / 30%);
   }
 
   .annotation-editor {
-    width: 720px;
-    max-height: 90vh;
-    background: #fff;
-    border-radius: 8px;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
     display: flex;
     flex-direction: column;
+    width: 720px;
+    max-height: 90vh;
     overflow: hidden;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 8px 24px rgb(0 0 0 / 15%);
   }
 
   .editor-header {
     display: flex;
+    flex-shrink: 0;
     align-items: center;
     justify-content: space-between;
     padding: 12px 16px;
-    border-bottom: 1px solid #f0f0f0;
-    font-weight: 600;
     font-size: 14px;
-    flex-shrink: 0;
+    font-weight: 600;
+    border-bottom: 1px solid #f0f0f0;
   }
 
   .editor-close {
-    background: none;
-    border: none;
     font-size: 18px;
     color: #8c8c8c;
     cursor: pointer;
+    background: none;
+    border: none;
   }
 
   .editor-body {
+    flex: 1;
     padding: 16px;
     overflow-y: auto;
-    flex: 1;
   }
 
   .editor-field {
@@ -543,21 +543,21 @@
 
   .editor-field label {
     display: block;
+    margin-bottom: 4px;
     font-size: 12px;
     color: #8c8c8c;
-    margin-bottom: 4px;
   }
 
   .editor-field input,
   .editor-field select {
+    box-sizing: border-box;
     width: 100%;
     padding: 6px 10px;
+    font-family: inherit;
+    font-size: 13px;
     border: 1px solid #d9d9d9;
     border-radius: 4px;
-    font-size: 13px;
     outline: none;
-    font-family: inherit;
-    box-sizing: border-box;
   }
 
   .editor-field-row {
@@ -571,21 +571,22 @@
 
     label {
       display: block;
+      margin-bottom: 4px;
       font-size: 12px;
       color: #8c8c8c;
-      margin-bottom: 4px;
     }
 
     select,
     input {
+      box-sizing: border-box;
       width: 100%;
       padding: 6px 10px;
+      font-family: inherit;
+      font-size: 13px;
       border: 1px solid #d9d9d9;
       border-radius: 4px;
-      font-size: 13px;
       outline: none;
-      font-family: inherit;
-      box-sizing: border-box;
+
       &:focus {
         border-color: #1677ff;
       }
@@ -593,39 +594,41 @@
   }
 
   .field-hint {
+    font-size: 11px;
     font-weight: 400;
     color: #bfbfbf;
-    font-size: 11px;
   }
 
   .color-field {
     display: flex;
-    align-items: center;
     gap: 6px;
+    align-items: center;
+    padding: 3px 8px;
     border: 1px solid #d9d9d9;
     border-radius: 4px;
-    padding: 3px 8px;
+
     &:focus-within {
       border-color: #1677ff;
     }
   }
 
   .color-input-block {
+    flex-shrink: 0;
     width: 22px !important;
     height: 22px !important;
     padding: 0 !important;
+    cursor: pointer;
     border: none !important;
     border-radius: 3px;
-    cursor: pointer;
-    flex-shrink: 0;
   }
 
   .color-text {
     flex: 1;
-    border: none !important;
     padding: 0 !important;
-    font-size: 12px;
     font-family: monospace;
+    font-size: 12px;
+    border: none !important;
+
     &:focus {
       border: none !important;
       outline: none;
@@ -633,13 +636,14 @@
   }
 
   .color-clear {
-    background: none;
-    border: none;
+    padding: 0;
+    font-size: 12px;
+    line-height: 1;
     color: #bfbfbf;
     cursor: pointer;
-    font-size: 12px;
-    padding: 0;
-    line-height: 1;
+    background: none;
+    border: none;
+
     &:hover {
       color: #ff4d4f;
     }
@@ -652,24 +656,26 @@
 
   .toolbar-fontsize-btn {
     display: flex;
+    gap: 1px;
     align-items: center;
     justify-content: center;
-    gap: 1px;
     width: 36px;
     height: 26px;
     padding: 0;
+    color: #595959;
+    cursor: pointer;
+    background: transparent;
     border: 1px solid transparent;
     border-radius: 4px;
-    background: transparent;
-    cursor: pointer;
-    color: #595959;
+
     &:hover {
       background: #e8e8e8;
     }
+
     &.active {
+      color: #1677ff;
       background: #e6f4ff;
       border-color: #91caff;
-      color: #1677ff;
     }
   }
 
@@ -677,43 +683,45 @@
     position: absolute;
     top: calc(100% + 4px);
     left: 0;
-    background: #fff;
-    border: 1px solid #e8e8e8;
-    border-radius: 6px;
-    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.12);
     z-index: 9999;
     min-width: 80px;
     padding: 4px 0;
     overflow: hidden;
+    background: #fff;
+    border: 1px solid #e8e8e8;
+    border-radius: 6px;
+    box-shadow: 0 4px 16px rgb(0 0 0 / 12%);
   }
 
   .fontsize-item {
     padding: 5px 14px;
-    cursor: pointer;
+    line-height: 1.4;
     color: #262626;
     white-space: nowrap;
-    line-height: 1.4;
+    cursor: pointer;
+
     &:hover {
+      color: #1677ff;
       background: #f0f7ff;
-      color: #1677ff;
     }
+
     &.active {
-      color: #1677ff;
       font-weight: 500;
+      color: #1677ff;
     }
   }
 
   /* 工具栏 */
   .tiptap-toolbar {
     display: flex;
-    align-items: center;
+    flex-wrap: wrap;
     gap: 1px;
+    align-items: center;
     padding: 4px 8px;
+    background: #f8f8f8;
     border: 1px solid #d9d9d9;
     border-bottom: none;
     border-radius: 4px 4px 0 0;
-    background: #f8f8f8;
-    flex-wrap: wrap;
   }
 
   .tiptap-toolbar button {
@@ -723,11 +731,11 @@
     width: 28px;
     height: 26px;
     padding: 0;
+    color: #595959;
+    cursor: pointer;
+    background: transparent;
     border: 1px solid transparent;
     border-radius: 4px;
-    background: transparent;
-    cursor: pointer;
-    color: #595959;
     transition:
       background 0.15s,
       border-color 0.15s,
@@ -735,49 +743,50 @@
   }
 
   .tiptap-toolbar button:hover {
-    background: #e8e8e8;
     color: #262626;
+    background: #e8e8e8;
   }
 
   .tiptap-toolbar button.active {
+    color: #1677ff;
     background: #e6f4ff;
     border-color: #91caff;
-    color: #1677ff;
   }
 
   .tiptap-toolbar button:disabled {
-    opacity: 0.35;
     cursor: not-allowed;
+    opacity: 0.35;
   }
 
   .tiptap-toolbar button.btn-danger:not(:disabled):hover {
+    color: #ff4d4f;
     background: #fff1f0;
     border-color: #ffa39e;
-    color: #ff4d4f;
   }
 
   .toolbar-color-btn {
     position: relative;
     display: flex;
     flex-direction: column;
+    gap: 1px;
     align-items: center;
     justify-content: center;
     width: 28px;
     height: 26px;
-    border-radius: 4px;
-    cursor: pointer;
     color: #595959;
-    gap: 1px;
+    cursor: pointer;
+    border-radius: 4px;
+
     &:hover {
       background: #e8e8e8;
     }
   }
 
   .color-a-text {
+    font-family: serif;
     font-size: 13px;
     font-weight: 700;
     line-height: 1;
-    font-family: serif;
   }
 
   .color-a-bar {
@@ -789,62 +798,67 @@
   .color-picker {
     position: absolute;
     inset: 0;
-    opacity: 0;
     width: 100%;
     height: 100%;
+    padding: 0;
     cursor: pointer;
     border: none;
-    padding: 0;
+    opacity: 0;
   }
 
   /* 编辑区 */
   .tiptap-wrap {
-    border: 1px solid #d9d9d9;
-    border-radius: 0 0 4px 4px;
     min-height: 200px;
     max-height: 360px;
     overflow-y: auto;
+    border: 1px solid #d9d9d9;
+    border-radius: 0 0 4px 4px;
   }
 
   :deep(.tiptap-content) {
+    min-height: 200px;
     padding: 10px 12px;
     font-size: 13px;
     line-height: 1.7;
     outline: none;
-    min-height: 200px;
   }
 
   :deep(.tiptap-content p) {
     margin: 0 0 6px;
   }
+
   :deep(.tiptap-content strong) {
     font-weight: 600;
   }
+
   :deep(.tiptap-content code) {
-    background: #f5f5f5;
     padding: 1px 4px;
-    border-radius: 3px;
     font-size: 12px;
+    background: #f5f5f5;
+    border-radius: 3px;
   }
 
   /* 表格样式 */
   :deep(.tiptap-content table) {
-    border-collapse: collapse;
     width: 100%;
     margin: 8px 0;
     font-size: 12px;
+    border-collapse: collapse;
   }
+
   :deep(.tiptap-content th),
   :deep(.tiptap-content td) {
-    border: 1px solid #d9d9d9;
+    min-width: 60px;
     padding: 5px 8px;
     text-align: left;
-    min-width: 60px;
+    border: 1px solid #d9d9d9;
   }
+
   :deep(.tiptap-content th) {
-    background: #fafafa;
     font-weight: 500;
+    background: #fafafa;
   }
+
   :deep(.tiptap-content .selectedCell) {
     background: #e6f4ff;
   }
@@ -856,15 +870,15 @@
   }
 
   :deep(.tiptap-content ul) {
-    list-style: disc;
     padding-left: 20px;
     margin: 4px 0;
+    list-style: disc;
   }
 
   :deep(.tiptap-content ol) {
-    list-style: decimal;
     padding-left: 20px;
     margin: 4px 0;
+    list-style: decimal;
   }
 
   :deep(.tiptap-content li) {
@@ -872,27 +886,27 @@
   }
 
   .editor-footer {
+    display: flex;
+    flex-shrink: 0;
+    gap: 8px;
+    justify-content: flex-end;
     padding: 10px 16px;
     border-top: 1px solid #f0f0f0;
-    display: flex;
-    justify-content: flex-end;
-    gap: 8px;
-    flex-shrink: 0;
   }
 
   .editor-btn {
     padding: 5px 16px;
-    border: 1px solid #d9d9d9;
-    border-radius: 4px;
-    background: #fff;
     font-size: 13px;
     cursor: pointer;
+    background: #fff;
+    border: 1px solid #d9d9d9;
+    border-radius: 4px;
   }
 
   .editor-btn-primary {
+    color: #fff;
     background: #1677ff;
     border-color: #1677ff;
-    color: #fff;
   }
 
   .editor-btn-primary:hover {
