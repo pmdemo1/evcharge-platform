@@ -148,10 +148,7 @@
             </div>
             <button
               type="button"
-              @click="
-                editor?.chain().focus().unsetColor().run()
-                editor?.chain().focus().unsetHighlight().run()
-              "
+              @click="handleClearFormat"
               title="清除颜色格式"
             >
               <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
@@ -425,6 +422,12 @@
   const addColumnAfter = () => editor.value?.chain().focus().addColumnAfter().run()
   const deleteColumn = () => editor.value?.chain().focus().deleteColumn().run()
   const deleteTable = () => editor.value?.chain().focus().deleteTable().run()
+
+  // 清除颜色格式
+  const handleClearFormat = () => {
+    editor.value?.chain().focus().unsetColor().run()
+    editor.value?.chain().focus().unsetHighlight().run()
+  }
 
   // 插入图片（弹出输入框）
   const insertImage = () => {
